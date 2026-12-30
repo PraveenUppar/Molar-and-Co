@@ -1,0 +1,32 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "molar-and-co",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "build": { "command": "npm run build" },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    // Lets /staff open directly: the app handles the route.
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/webhook/*"]
+  },
+  // No id on purpose: Cloudflare creates the database on the first deploy.
+  // The tables are created by the code itself (worker/db.ts).
+  "d1_databases": [{ "binding": "DB", "database_name": "molar-and-co" }],
+  "ratelimits": [{ "name": "LIMIT", "namespace_id": "4401", "simple": { "limit": 12, "period": 60 } }],
+  // On the hour in India, every hour: reminders and follow-ups (worker/jobs.ts)
+  "triggers": { "crons": ["30 * * * *"] },
+  "observability": { "enabled": true },
+  "vars": {
+    // The model that writes the replies. See "What it costs" in docs/setup.md before changing it.
+    "CLAUDE_MODEL": "claude-opus-5-6",
+    // After this many AI replies in a day, the assistant uses its built-in answers.
+    "AI_DAILY_LIMIT": "300",
+    "WHATSAPP_API_VERSION": "v27.0",
+    "WHATSAPP_PHONE_ID": ""
+  }
+  // Secrets, never written here: ANTHROPIC_API_KEY, STAFF_PASSWORD,
+  // WHATSAPP_TOKEN, WHATSAPP_APP_SECRET, WHATSAPP_VERIFY_TOKEN
+}

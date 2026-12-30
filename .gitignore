@@ -1,0 +1,13 @@
+node_modules
+dist
+*.local
+*.log
+.wrangler
+.claude
+.DS_Store
+# Passwords and keys for this computer
+.dev.vars*
+!.dev.vars.example
+.env*
+# Full-size source photos (large). Web versions are committed in public/images
+assets-original

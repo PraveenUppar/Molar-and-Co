@@ -1,0 +1,95 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/unbounded/wght.css";
+@import "@fontsource-variable/onest/wght.css";
+
+/* ==========================================================================
+   Molar & Co: design tokens ("Pearl and nerve")
+   Pearl for enamel, plum for the inside of an X-ray, coral for the nerve.
+   Unbounded, wide and light, for headings. Onest for reading.
+   Change colours and fonts HERE only.
+   ========================================================================== */
+:root {
+  --pearl: #e9e6f1;
+  --pearl-light: #f7f6fb;
+  --lilac: #bdb1ec;
+  --silver: #d0d3dd;
+  --plum: #2c1239;
+  --ink: #1b0b24;
+  --coral: #ff6f59;
+  --coral-pale: #ffd9d1;
+  --coral-deep: #b8311c;
+
+  --background: var(--pearl-light);
+  --foreground: var(--ink);
+  --card: #ffffff;
+  --card-foreground: var(--ink);
+  --popover: #ffffff;
+  --popover-foreground: var(--ink);
+  --primary: var(--plum);
+  --primary-foreground: #ffffff;
+  --secondary: var(--pearl);
+  --secondary-foreground: var(--ink);
+  --muted: var(--pearl);
+  --muted-foreground: #5d5169;
+  --accent: var(--coral);
+  --accent-foreground: var(--ink);
+  --destructive: #ad1f1f;
+  --border: #d3cde0;
+  --input: #978ca6;
+  --ring: var(--coral);
+  --radius: 1rem;
+}
+
+@theme inline {
+  --font-sans: "Onest Variable", "Noto Sans Kannada", "Noto Sans Devanagari", "Nirmala UI", system-ui, sans-serif;
+  --font-display: "Unbounded Variable", "Onest Variable", system-ui, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-pearl: var(--pearl);
+  --color-lilac: var(--lilac);
+  --color-silver: var(--silver);
+  --color-plum: var(--plum);
+  --color-ink: var(--ink);
+  --color-coral: var(--coral);
+  --color-coral-pale: var(--coral-pale);
+  --color-coral-deep: var(--coral-deep);
+}
+
+@layer base {
+  * { @apply border-border outline-ring/60; }
+  body { @apply bg-background font-sans text-lg leading-normal text-foreground antialiased; }
+  h1, h2, h3, .display { font-family: var(--font-display); font-weight: 350; letter-spacing: -0.045em; line-height: 1.08; text-wrap: balance; }
+  :focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[90rem] px-5 sm:px-10 lg:px-16; }
+  .title { @apply text-[clamp(2.1rem,4.9vw,4.6rem)]; }
+  .btn { @apply inline-flex h-14 cursor-pointer items-center justify-center gap-2 rounded-full bg-plum px-8 text-lg font-medium text-white transition-colors hover:bg-[#4a2260]; }
+  .btn-coral { @apply bg-coral text-ink hover:bg-[#ff9282]; }
+  .chip { @apply min-h-11 cursor-pointer rounded-full border border-input px-4 py-1.5 text-left leading-tight transition-colors hover:border-plum hover:bg-plum hover:text-white; }
+  .field { @apply mt-1.5 block h-14 w-full rounded-2xl border border-input bg-white px-4 text-lg font-normal text-ink; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
