@@ -8,7 +8,7 @@ export default function Visit() {
     <section id="visit" className="scroll-mt-10 py-24 lg:py-36">
       <div className="wrap grid gap-14 lg:grid-cols-2 lg:gap-24">
         <div>
-          <Photo name="space-room" alt="A quiet treatment room with one chair" sizes="(min-width: 64rem) 45vw, 100vw" className="aspect-[4/3] w-full rounded-[2rem] object-cover" />
+          <Photo name="space-room" alt="A quiet treatment room with one chair" sizes="(min-width: 64rem) 45vw, 100vw" className="aspect-[4/3] w-full max-w-[90svh] rounded-[2rem] lg:max-w-none object-cover" />
           <h2 className="mt-10 text-4xl">Finding us</h2>
           <p className="mt-4 max-w-[34ch] text-xl">{clinic.address}. {clinic.landmark}.</p>
           <dl className="mt-5 grid grid-cols-[auto_1fr] gap-x-8 text-xl">

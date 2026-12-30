@@ -5,8 +5,8 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#bdb1ec" />
-    <link rel="preload" as="image" href="/images/tooth-wide.webp" media="(min-width: 1024px)" fetchpriority="high" />
-    <link rel="preload" as="image" href="/images/tooth-phone.webp" media="(max-width: 1023.98px)" fetchpriority="high" />
+    <link rel="preload" as="image" href="/images/tooth-wide.webp" media="(min-width: 64rem) and (min-aspect-ratio: 3/2), (orientation: landscape) and (max-height: 500px)" fetchpriority="high" />
+    <link rel="preload" as="image" href="/images/tooth-phone.webp" media="not all and (min-width: 64rem) and (min-aspect-ratio: 3/2), (orientation: portrait)" fetchpriority="high" />
     <meta name="description" content="Molar &amp; Co, a dental clinic in Jayanagar, Bengaluru. Look inside a tooth, see what treatment costs and book a free slot. Sample website." />
     <meta name="robots" content="noindex" />
     <meta property="og:title" content="Molar &amp; Co, dentists in Jayanagar" />
@@ -23,7 +23,7 @@
     </style>
   </head>
   <body>
-    <div id="root"><div id="first" aria-hidden="true"><i></i><div><picture><source media="(min-width: 1024px)" srcset="/images/tooth-wide.webp" /><img src="/images/tooth-phone.webp" alt="" /></picture></div></div></div>
+    <div id="root"><div id="first" aria-hidden="true"><i></i><div><picture><source media="(min-width: 64rem) and (min-aspect-ratio: 3/2), (orientation: landscape) and (max-height: 500px)" srcset="/images/tooth-wide.webp" /><img src="/images/tooth-phone.webp" alt="" /></picture></div></div></div>
     <script>if (location.pathname.startsWith('/staff')) document.getElementById('first').remove()</script>
     <script type="module" src="/src/main.tsx"></script>
   </body>

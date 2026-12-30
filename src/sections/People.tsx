@@ -12,8 +12,8 @@ export default function People({ onBook }: { onBook: (visit: Visit) => void }) {
   const [open, setOpen] = useState(0)
   return (
     <section id="people" className="scroll-mt-10 bg-pearl py-24 lg:py-36">
-      <div className="wrap grid gap-10 lg:grid-cols-[minmax(0,34rem)_1fr] lg:gap-24">
-        <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-silver lg:order-2 lg:ml-auto lg:w-full lg:max-w-[38rem]">
+      <div className="wrap grid gap-10 lg:grid-cols-2 lg:gap-16 xl:gap-24">
+        <div className="relative aspect-[4/5] w-full max-w-[64svh] overflow-hidden rounded-[2rem] bg-silver lg:order-2 lg:ml-auto lg:w-full lg:max-w-[38rem]">
           <AnimatePresence initial={false}>
             <motion.div key={open} initial={{ clipPath: 'inset(0 0 100% 0)' }} animate={{ clipPath: 'inset(0 0 0% 0)' }} exit={{ opacity: 0.999 }} transition={{ duration: 0.7, ease: [0.65, 0, 0.35, 1] }} className="absolute inset-0">
               <Photo name={`person-${dentists[open].id}`} alt={dentists[open].name} sizes="(min-width: 64rem) 38rem, 100vw" className="h-full w-full object-cover" />

@@ -4,6 +4,15 @@
 @import "@fontsource-variable/unbounded/wght.css";
 @import "@fontsource-variable/onest/wght.css";
 
+/* The opening puts the words beside the tooth when the screen is wide enough for both, which includes
+   a phone held sideways. The same rule is written in ToothCanvas.tsx, Scan.tsx and index.html. */
+@custom-variant wide {
+  @media (min-width: 64rem) and (min-aspect-ratio: 3/2), (orientation: landscape) and (max-height: 500px) { @slot; }
+}
+/* Phones held sideways, and very small ones */
+@custom-variant flat { @media (max-height: 500px) { @slot; } }
+@custom-variant small { @media (max-height: 690px) and (max-width: 40rem) { @slot; } }
+
 /* ==========================================================================
    Molar & Co: design tokens ("Pearl and nerve")
    Pearl for enamel, plum for the inside of an X-ray, coral for the nerve.

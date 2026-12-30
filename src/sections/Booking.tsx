@@ -56,7 +56,7 @@ export default function Booking({ visit, onVisit }: { visit: Visit; onVisit: (v:
 
   return (
     <section id="book" className="scroll-mt-10 bg-silver py-24 lg:py-36">
-      <div className="wrap grid gap-10 lg:grid-cols-[minmax(0,30rem)_1fr] lg:gap-20">
+      <div className="wrap grid grid-cols-[minmax(0,1fr)] gap-10 xl:grid-cols-[minmax(0,30rem)_1fr] xl:gap-20">
         <div>
           <h2 className="title">Pick your half hour</h2>
           <p className="mt-5 text-xl">Only free slots are shown. Yours is held the moment you send this, and the desk confirms it.</p>
@@ -79,7 +79,7 @@ export default function Booking({ visit, onVisit }: { visit: Visit; onVisit: (v:
             </label>
             <fieldset>
               <legend className="font-semibold">Day</legend>
-              <div className="mt-1.5 grid grid-cols-4 gap-2 sm:grid-cols-6">
+              <div className="mt-1.5 grid grid-cols-4 gap-2 max-[22rem]:grid-cols-3 sm:grid-cols-6">
                 {days.map((d) => {
                   const [wd, rest] = prettyDate(d).replace(',', '').split(/ (.*)/)
                   return <button key={d} type="button" className={box} aria-pressed={d === date} disabled={!possible(d)} onClick={() => setPicked(d)}><span className="block text-base">{wd}</span><span className="text-base font-semibold whitespace-nowrap">{rest}</span></button>
